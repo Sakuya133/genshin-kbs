@@ -56,10 +56,22 @@
   </owl:propertyChainAxiom>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="#hasRegion">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Character"/>
+  <rdfs:range rdf:resource="#Region"/>
+</owl:ObjectProperty>
+
 <owl:DatatypeProperty rdf:about="#hasShield">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:domain rdf:resource="#Character"/>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasAffiliation">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Character"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
 </owl:DatatypeProperty>
 
 <owl:Class rdf:about="#Character">
@@ -86,6 +98,14 @@
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:Class>
 
+<owl:Class rdf:about="#Domain">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Region">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
 <owl:Class rdf:about="#HPScaler">
   <rdfs:subClassOf rdf:resource="#Character"/>
   <owl:equivalentClass>
@@ -99,10 +119,6 @@
       </owl:intersectionOf>
     </owl:Class>
   </owl:equivalentClass>
-</owl:Class>
-
-<owl:Class rdf:about="#Domain">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:Class>
 
 <owl:NamedIndividual rdf:about="#HP">
@@ -125,83 +141,1898 @@
   <rdf:type rdf:resource="#Stat"/>
 </owl:NamedIndividual>
 
-<owl:NamedIndividual rdf:about="#Hydro">
+<owl:NamedIndividual rdf:about="#Amber">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Pyro"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#WanderersTroupe"/>
+  <recommendsSet rdf:resource="#ShimenawasReminiscence"/>
+  <recommendsSet rdf:resource="#CrimsonWitchOfFlames"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#EM"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <recommendsSet rdf:resource="#TheExile"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFlowerFeast"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingIceErosion"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knights of Favonius</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pyro">
   <rdf:type rdf:resource="#Element"/>
 </owl:NamedIndividual>
 
-<owl:NamedIndividual rdf:about="#Geo">
-  <rdf:type rdf:resource="#Element"/>
-</owl:NamedIndividual>
-
-<owl:NamedIndividual rdf:about="#Sword">
+<owl:NamedIndividual rdf:about="#Bow">
   <rdf:type rdf:resource="#WeaponType"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Mondstadt">
+  <rdf:type rdf:resource="#Region"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WanderersTroupe">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ShimenawasReminiscence">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingAutumnHunt"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CrimsonWitchOfFlames">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingRoaringFire"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SUPPORT">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NoblesseOblige">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingStoneChamber"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Instructor">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingSacredVault"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TheExile">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingFlowerFeast"/>
+  <droppedIn rdf:resource="#DomainOfBlessingIceErosion"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Xiangling">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Pyro"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#OFF_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#CrimsonWitchOfFlames"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#TheExile"/>
+  <recommendsSet rdf:resource="#Scholar"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingForsakenRampart"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFlowerFeast"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDeepfireConstruct"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingVariation"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingIceErosion"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wanmin Restaurant</hasAffiliation>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Polearm">
   <rdf:type rdf:resource="#WeaponType"/>
 </owl:NamedIndividual>
 
-<owl:NamedIndividual rdf:about="#SubDPS">
+<owl:NamedIndividual rdf:about="#Liyue">
+  <rdf:type rdf:resource="#Region"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OFF_FIELD_DPS">
   <rdf:type rdf:resource="#Role"/>
-</owl:NamedIndividual>
-
-<owl:NamedIndividual rdf:about="#Support">
-  <rdf:type rdf:resource="#Role"/>
-</owl:NamedIndividual>
-
-<owl:NamedIndividual rdf:about="#GoldenTroupe">
-  <rdf:type rdf:resource="#ArtifactSet"/>
-  <droppedIn rdf:resource="#DOMAIN_TODO_A"/>
-</owl:NamedIndividual>
-
-<owl:NamedIndividual rdf:about="#TenacityOfTheMillelith">
-  <rdf:type rdf:resource="#ArtifactSet"/>
-  <droppedIn rdf:resource="#DOMAIN_TODO_B"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#EmblemOfSeveredFate">
   <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingAutumnHunt"/>
 </owl:NamedIndividual>
 
-<owl:NamedIndividual rdf:about="#NoblesseOblige">
+<owl:NamedIndividual rdf:about="#Scholar">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingForsakenRampart"/>
+  <droppedIn rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <droppedIn rdf:resource="#DomainOfBlessingDeepfireConstruct"/>
+  <droppedIn rdf:resource="#DomainOfBlessingVariation"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bennett">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Pyro"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#CrimsonWitchOfFlames"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <scalesWith rdf:resource="#EM"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <hasRole rdf:resource="#BURST_SUPPORT"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#ER"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <scalesWith rdf:resource="#HP"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adventurers' Guild</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sword">
+  <rdf:type rdf:resource="#WeaponType"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ThunderingFury">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BURST_SUPPORT">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TenacityOfTheMillelith">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingUnyielding"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Xinyan">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Pyro"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#PHYSICAL_DPS"/>
+  <recommendsSet rdf:resource="#PaleFlame"/>
+  <recommendsSet rdf:resource="#BloodstainedChivalry"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#HuskOfOpulentDreams"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#ER"/>
+  <hasRole rdf:resource="#PYRO_DPS"/>
+  <recommendsSet rdf:resource="#Lavawalker"/>
+  <recommendsSet rdf:resource="#CrimsonWitchOfFlames"/>
+  <recommendsSet rdf:resource="#RetracingBolide"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <scalesWith rdf:resource="#DEF"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSpring"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">"The Red Strings"</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Claymore">
+  <rdf:type rdf:resource="#WeaponType"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PHYSICAL_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PaleFlame">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingUnyielding"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BloodstainedChivalry">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingStoneChamber"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HuskOfOpulentDreams">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingNecropolis"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PYRO_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lavawalker">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingRoaringFire"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RetracingBolide">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingSpring"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Yanfei">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Pyro"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#CrimsonWitchOfFlames"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#WanderersTroupe"/>
+  <recommendsSet rdf:resource="#ShimenawasReminiscence"/>
+  <recommendsSet rdf:resource="#RetracingBolide"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#EM"/>
+  <hasRole rdf:resource="#SHIELD_SUPPORT"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#HP"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSpring"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yanfei Legal Consultancy</hasAffiliation>
+  <hasShield rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasShield>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Catalyst">
+  <rdf:type rdf:resource="#WeaponType"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GildedDreams">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingSevenSenses"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SHIELD_SUPPORT">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Thoma">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Pyro"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#BURGEON"/>
+  <recommendsSet rdf:resource="#FlowerOfParadiseLost"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#CrimsonWitchOfFlames"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#EM"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <recommendsSet rdf:resource="#TheExile"/>
+  <recommendsSet rdf:resource="#Scholar"/>
+  <scalesWith rdf:resource="#HP"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingForsakenRampart"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFlowerFeast"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDeepfireConstruct"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingVariation"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingIceErosion"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yashiro Commission</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Inazuma">
+  <rdf:type rdf:resource="#Region"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BURGEON">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FlowerOfParadiseLost">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingDesertCitadel"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Diluc">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Pyro"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#CrimsonWitchOfFlames"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#GladiatorsFinale"/>
+  <scalesWith rdf:resource="#EM"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dawn Winery</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GladiatorsFinale">
   <rdf:type rdf:resource="#ArtifactSet"/>
 </owl:NamedIndividual>
 
-<owl:NamedIndividual rdf:about="#Furina">
+<owl:NamedIndividual rdf:about="#Klee">
   <rdf:type rdf:resource="#Character"/>
-  <hasElement rdf:resource="#Hydro"/>
-  <hasWeapon rdf:resource="#Sword"/>
-  <hasRole rdf:resource="#SubDPS"/>
-  <scalesWith rdf:resource="#HP"/>
+  <hasElement rdf:resource="#Pyro"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#CrimsonWitchOfFlames"/>
+  <recommendsSet rdf:resource="#Lavawalker"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#WanderersTroupe"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knights of Favonius</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hu_Tao">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Pyro"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#CrimsonWitchOfFlames"/>
+  <recommendsSet rdf:resource="#ShimenawasReminiscence"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
   <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
-  <recommendsSet rdf:resource="#GoldenTroupe"/>
+  <recommendsSet rdf:resource="#RetracingBolide"/>
+  <scalesWith rdf:resource="#HP"/>
+  <scalesWith rdf:resource="#EM"/>
   <rdf:type rdf:resource="#HPScaler"/>
-  <recommendedDomain rdf:resource="#DOMAIN_TODO_A"/>
-  <recommendedDomain rdf:resource="#DOMAIN_TODO_B"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSpring"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wangsheng Funeral Parlor</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Yoimiya">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Pyro"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#ShimenawasReminiscence"/>
+  <recommendsSet rdf:resource="#CrimsonWitchOfFlames"/>
+  <recommendsSet rdf:resource="#EchoesOfAnOffering"/>
+  <recommendsSet rdf:resource="#RetracingBolide"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingMachineNest"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSpring"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Naganohara Fireworks</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EchoesOfAnOffering">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingMachineNest"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dehya">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Pyro"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#ON_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#VourukashasGlow"/>
+  <recommendsSet rdf:resource="#CrimsonWitchOfFlames"/>
+  <recommendsSet rdf:resource="#Lavawalker"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#ER"/>
+  <hasRole rdf:resource="#OFF_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <scalesWith rdf:resource="#HP"/>
+  <hasRole rdf:resource="#BURGEON"/>
+  <recommendsSet rdf:resource="#FlowerOfParadiseLost"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <scalesWith rdf:resource="#EM"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingForsakenRampart"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Eremites</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sumeru">
+  <rdf:type rdf:resource="#Region"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ON_FIELD_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#VourukashasGlow">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingForsakenRampart"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Fischl">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#OFF_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <recommendsSet rdf:resource="#Thundersoother"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <hasRole rdf:resource="#OFF_FIELD_AGGRAVATE_DPS"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adventurers' Guild</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Electro">
+  <rdf:type rdf:resource="#Element"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Thundersoother">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OFF_FIELD_AGGRAVATE_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Beidou">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#OFF_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <recommendsSet rdf:resource="#Thundersoother"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Crux</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lisa">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#AGGRAVATE_DPS"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#Thundersoother"/>
+  <scalesWith rdf:resource="#EM"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <hasRole rdf:resource="#OFF_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <scalesWith rdf:resource="#ER"/>
+  <hasRole rdf:resource="#EM_DPS"/>
+  <recommendsSet rdf:resource="#FlowerOfParadiseLost"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knights of Favonius</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AGGRAVATE_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EM_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Razor">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#PaleFlame"/>
+  <recommendsSet rdf:resource="#GladiatorsFinale"/>
+  <recommendsSet rdf:resource="#BloodstainedChivalry"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wolvendom</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kujou_Sara">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#BURST_SUPPORT"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tenryou Commission</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kuki_Shinobu">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#HYPERBLOOM"/>
+  <recommendsSet rdf:resource="#FlowerOfParadiseLost"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <scalesWith rdf:resource="#EM"/>
+  <hasRole rdf:resource="#AGGRAVATE"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#Thundersoother"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <scalesWith rdf:resource="#ER"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <recommendsSet rdf:resource="#TheExile"/>
+  <recommendsSet rdf:resource="#OceanHuedClam"/>
+  <scalesWith rdf:resource="#HP"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFlowerFeast"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingIceErosion"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arataki Gang</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HYPERBLOOM">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AGGRAVATE">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OceanHuedClam">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingNecropolis"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dori">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#DeepwoodMemories"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <recommendsSet rdf:resource="#TheExile"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#HP"/>
+  <scalesWith rdf:resource="#EM"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFlowerFeast"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingIceErosion"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Palace of Alcazarzaray</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DeepwoodMemories">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingSevenSenses"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Traveler_Electro">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Keqing">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#PHYSICAL_DPS"/>
+  <recommendsSet rdf:resource="#PaleFlame"/>
+  <recommendsSet rdf:resource="#BloodstainedChivalry"/>
+  <recommendsSet rdf:resource="#RetracingBolide"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <hasRole rdf:resource="#ELECTRO_DPS"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <recommendsSet rdf:resource="#Thundersoother"/>
+  <hasRole rdf:resource="#AGGRAVATE_DPS"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSpring"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Liyue Qixing</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ELECTRO_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Raiden_Shogun">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#HYPERBLOOM"/>
+  <recommendsSet rdf:resource="#FlowerOfParadiseLost"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <scalesWith rdf:resource="#EM"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inazuma City</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Yae_Miko">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#OFF_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <recommendsSet rdf:resource="#Thundersoother"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Grand Narukami Shrine</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cyno">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Electro"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#QUICKBLOOM_DPS"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#GladiatorsFinale"/>
+  <recommendsSet rdf:resource="#FlowerOfParadiseLost"/>
+  <scalesWith rdf:resource="#EM"/>
+  <hasRole rdf:resource="#AGGRAVATE_DPS"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#Thundersoother"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Temple of Silence</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#QUICKBLOOM_DPS">
+  <rdf:type rdf:resource="#Role"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Xingqiu">
   <rdf:type rdf:resource="#Character"/>
   <hasElement rdf:resource="#Hydro"/>
   <hasWeapon rdf:resource="#Sword"/>
-  <hasRole rdf:resource="#SubDPS"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#LOW_ENERGY_REQUIREMENTS_OFF_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#NymphsDream"/>
+  <recommendsSet rdf:resource="#BlizzardStrayer"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <hasRole rdf:resource="#HIGH_ENERGY_REQUIREMENTS_OFF_FIELD_DPS"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingForsakenRampart"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Feiyun Commerce Guild</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hydro">
+  <rdf:type rdf:resource="#Element"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LOW_ENERGY_REQUIREMENTS_OFF_FIELD_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NymphsDream">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingForsakenRampart"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BlizzardStrayer">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingElegiacRime"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HIGH_ENERGY_REQUIREMENTS_OFF_FIELD_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Barbara">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Hydro"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#MaidenBeloved"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#OceanHuedClam"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <scalesWith rdf:resource="#HP"/>
+  <hasRole rdf:resource="#BLOOM_DPS"/>
+  <recommendsSet rdf:resource="#FlowerOfParadiseLost"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <scalesWith rdf:resource="#EM"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Church of Favonius</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MaidenBeloved">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BLOOM_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Candace">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Hydro"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#SUPPORT"/>
   <recommendsSet rdf:resource="#NoblesseOblige"/>
   <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#HP"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aaru Village</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tartaglia">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Hydro"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Snezhnaya"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#HeartOfDepth"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#ShimenawasReminiscence"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fatui</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Snezhnaya">
+  <rdf:type rdf:resource="#Region"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HeartOfDepth">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingElegiacRime"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Mona">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Hydro"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#HeartOfDepth"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#WanderersTroupe"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <hasRole rdf:resource="#NUKE"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#EM"/>
+  <hasRole rdf:resource="#FREEZE_SUPPORT"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mondstadt</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NUKE">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FREEZE_SUPPORT">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sangonomiya_Kokomi">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Hydro"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#OceanHuedClam"/>
+  <recommendsSet rdf:resource="#MaidenBeloved"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#HP"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#HeartOfDepth"/>
+  <hasRole rdf:resource="#BLOOM_DPS"/>
+  <recommendsSet rdf:resource="#FlowerOfParadiseLost"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <scalesWith rdf:resource="#EM"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Watatsumi Island</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kamisato_Ayato">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Hydro"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#HeartOfDepth"/>
+  <recommendsSet rdf:resource="#GladiatorsFinale"/>
+  <recommendsSet rdf:resource="#BlizzardStrayer"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <recommendsSet rdf:resource="#EchoesOfAnOffering"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingMachineNest"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yashiro Commission</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Yelan">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Hydro"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#HIGH_ENERGY_REQUIREMENTS_OFF_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#HeartOfDepth"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#HP"/>
+  <hasRole rdf:resource="#LOW_ENERGY_REQUIREMENTS_OFF_FIELD_DPS"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yanshang Teahouse</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Nilou">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Hydro"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#BLOOM_SUPPORT"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#DeepwoodMemories"/>
+  <scalesWith rdf:resource="#HP"/>
+  <scalesWith rdf:resource="#ER"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Zubayr Theater</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BLOOM_SUPPORT">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Diona">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#MaidenBeloved"/>
+  <recommendsSet rdf:resource="#TheExile"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#HP"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFlowerFeast"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingIceErosion"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Cat's Tail</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cryo">
+  <rdf:type rdf:resource="#Element"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Chongyun">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#BURST_SUPPORT"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#BlizzardStrayer"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tianheng Thaumaturges</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kaeya">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#FREEZE"/>
+  <recommendsSet rdf:resource="#BlizzardStrayer"/>
+  <recommendsSet rdf:resource="#GladiatorsFinale"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <hasRole rdf:resource="#REVERSE_MELT"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knights of Favonius</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FREEZE">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#REVERSE_MELT">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Rosaria">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#REVERSE_MELT"/>
+  <recommendsSet rdf:resource="#Lavawalker"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#BlizzardStrayer"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <scalesWith rdf:resource="#EM"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <hasRole rdf:resource="#FREEZE"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Church of Favonius</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Layla">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#BlizzardStrayer"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#HP"/>
+  <scalesWith rdf:resource="#ER"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rtawahist</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Mika">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#OceanHuedClam"/>
+  <recommendsSet rdf:resource="#MaidenBeloved"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#TheExile"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#HP"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFlowerFeast"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingIceErosion"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knights of Favonius</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Qiqi">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#OceanHuedClam"/>
+  <recommendsSet rdf:resource="#MaidenBeloved"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bubu Pharmacy</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ganyu">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#MELT_DPS"/>
+  <recommendsSet rdf:resource="#ShimenawasReminiscence"/>
+  <recommendsSet rdf:resource="#WanderersTroupe"/>
+  <recommendsSet rdf:resource="#BlizzardStrayer"/>
+  <scalesWith rdf:resource="#EM"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <hasRole rdf:resource="#FREEZE_DPS"/>
+  <hasRole rdf:resource="#OFF_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yuehai Pavilion</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MELT_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FREEZE_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Eula">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#PaleFlame"/>
+  <recommendsSet rdf:resource="#BloodstainedChivalry"/>
+  <recommendsSet rdf:resource="#GladiatorsFinale"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knights of Favonius</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kamisato_Ayaka">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#BlizzardStrayer"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yashiro Commission</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Aloy">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRole rdf:resource="#BURST_SUPPORT"/>
+  <recommendsSet rdf:resource="#BlizzardStrayer"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wandering Heroine</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Shenhe">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Cryo"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloud Retainer's Abode</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sucrose">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Anemo"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#EM_BUILD"/>
+  <recommendsSet rdf:resource="#ViridescentVenerer"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knights of Favonius</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Anemo">
+  <rdf:type rdf:resource="#Element"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EM_BUILD">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ViridescentVenerer">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sayu">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Anemo"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#ViridescentVenerer"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Shuumatsuban</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Shikanoin_Heizou">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Anemo"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#ANEMO_DPS"/>
+  <recommendsSet rdf:resource="#ViridescentVenerer"/>
+  <recommendsSet rdf:resource="#DesertPavilionChronicle"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <hasRole rdf:resource="#EM_DPS"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <scalesWith rdf:resource="#EM"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tenryou Commission</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ANEMO_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DesertPavilionChronicle">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingDesertCitadel"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Faruzan">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Anemo"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#ViridescentVenerer"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Haravatat</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Traveler_Anemo">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Anemo"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRole rdf:resource="#ANEMO_DPS"/>
+  <recommendsSet rdf:resource="#ViridescentVenerer"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <scalesWith rdf:resource="#EM"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Jean">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Anemo"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#BURST_SUPPORT"/>
+  <recommendsSet rdf:resource="#ViridescentVenerer"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#OceanHuedClam"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knights of Favonius</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Venti">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Anemo"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#OFF_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#ViridescentVenerer"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mondstadt</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Xiao">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Anemo"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#VermillionHereafter"/>
+  <recommendsSet rdf:resource="#DesertPavilionChronicle"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingMachineNest"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Liyue Adeptus</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#VermillionHereafter">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingMachineNest"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kaedehara_Kazuha">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Anemo"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#EM_BUILD"/>
+  <recommendsSet rdf:resource="#ViridescentVenerer"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <recommendsSet rdf:resource="#ThunderingFury"/>
+  <scalesWith rdf:resource="#EM"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Crux</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Wanderer">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Anemo"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#DPS_WITHOUT_BENNETT"/>
+  <recommendsSet rdf:resource="#DesertPavilionChronicle"/>
+  <recommendsSet rdf:resource="#ShimenawasReminiscence"/>
+  <recommendsSet rdf:resource="#EchoesOfAnOffering"/>
+  <recommendsSet rdf:resource="#BlizzardStrayer"/>
+  <recommendsSet rdf:resource="#Lavawalker"/>
+  <recommendsSet rdf:resource="#ViridescentVenerer"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <hasRole rdf:resource="#DPS_WITH_BENNETT"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingElegiacRime"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingMachineNest"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDanceOfSteel"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">None</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DPS_WITHOUT_BENNETT">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DPS_WITH_BENNETT">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ningguang">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Geo"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#ArchaicPetra"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#Thundersoother"/>
+  <recommendsSet rdf:resource="#Lavawalker"/>
+  <recommendsSet rdf:resource="#HuskOfOpulentDreams"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSpring"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Liyue Qixing</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Geo">
+  <rdf:type rdf:resource="#Element"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ArchaicPetra">
+  <rdf:type rdf:resource="#ArtifactSet"/>
+  <droppedIn rdf:resource="#DomainOfBlessingSpring"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Noelle">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Geo"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#HuskOfOpulentDreams"/>
+  <recommendsSet rdf:resource="#RetracingBolide"/>
+  <recommendsSet rdf:resource="#GladiatorsFinale"/>
+  <recommendsSet rdf:resource="#ArchaicPetra"/>
+  <scalesWith rdf:resource="#DEF"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSpring"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knights of Favonius</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Gorou">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Geo"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#TheExile"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFlowerFeast"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingIceErosion"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Watatsumi Island</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Yun_Jin">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Geo"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#HuskOfOpulentDreams"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <scalesWith rdf:resource="#DEF"/>
+  <scalesWith rdf:resource="#ER"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yun-Han Opera Troupe</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Traveler_Geo">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Geo"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRole rdf:resource="#GEO_DPS"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#ArchaicPetra"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#Thundersoother"/>
+  <recommendsSet rdf:resource="#Lavawalker"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingRoaringFire"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFiresOfPurification"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSpring"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GEO_DPS">
+  <rdf:type rdf:resource="#Role"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Zhongli">
   <rdf:type rdf:resource="#Character"/>
   <hasElement rdf:resource="#Geo"/>
   <hasWeapon rdf:resource="#Polearm"/>
-  <hasRole rdf:resource="#Support"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#PHYSICAL_DPS"/>
+  <recommendsSet rdf:resource="#PaleFlame"/>
+  <recommendsSet rdf:resource="#BloodstainedChivalry"/>
+  <recommendsSet rdf:resource="#GladiatorsFinale"/>
+  <recommendsSet rdf:resource="#RetracingBolide"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#HP"/>
+  <hasRole rdf:resource="#SHIELD_SUPPORT"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#ArchaicPetra"/>
+  <recommendsSet rdf:resource="#DeepwoodMemories"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <hasRole rdf:resource="#BURST_SUPPORT"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSpring"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Liyue Harbor</hasAffiliation>
+  <hasShield rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasShield>
 </owl:NamedIndividual>
 
-<owl:NamedIndividual rdf:about="#DOMAIN_TODO_A">
-  <rdf:type rdf:resource="#Domain"/>
+<owl:NamedIndividual rdf:about="#Albedo">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Geo"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Mondstadt"/>
+  <hasRole rdf:resource="#OFF_FIELD_DPS"/>
+  <recommendsSet rdf:resource="#HuskOfOpulentDreams"/>
+  <recommendsSet rdf:resource="#ArchaicPetra"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <scalesWith rdf:resource="#DEF"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSpring"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Knights of Favonius</hasAffiliation>
 </owl:NamedIndividual>
 
-<owl:NamedIndividual rdf:about="#DOMAIN_TODO_B">
+<owl:NamedIndividual rdf:about="#Arataki_Itto">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Geo"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Inazuma"/>
+  <hasRole rdf:resource="#DPS"/>
+  <recommendsSet rdf:resource="#HuskOfOpulentDreams"/>
+  <recommendsSet rdf:resource="#DesertPavilionChronicle"/>
+  <recommendsSet rdf:resource="#RetracingBolide"/>
+  <recommendsSet rdf:resource="#ArchaicPetra"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#DEF"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSpring"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Arataki Gang</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Collei">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Dendro"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#DeepwoodMemories"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#TheExile"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFlowerFeast"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingIceErosion"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gandharva Ville</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dendro">
+  <rdf:type rdf:resource="#Element"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Yaoyao">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Dendro"/>
+  <hasWeapon rdf:resource="#Polearm"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#DeepwoodMemories"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <scalesWith rdf:resource="#HP"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Streetward Rambler's Abode</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kaveh">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Dendro"/>
+  <hasWeapon rdf:resource="#Claymore"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#BLOOM_DRIVER"/>
+  <recommendsSet rdf:resource="#DeepwoodMemories"/>
+  <recommendsSet rdf:resource="#OceanHuedClam"/>
+  <recommendsSet rdf:resource="#FlowerOfParadiseLost"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingDesertCitadel"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Independent Design Studio</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BLOOM_DRIVER">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Traveler_Dendro">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Dendro"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#DeepwoodMemories"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#TheExile"/>
+  <scalesWith rdf:resource="#ER"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingFlowerFeast"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingIceErosion"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tighnari">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Dendro"/>
+  <hasWeapon rdf:resource="#Bow"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#QUICK_SWAP_DPS"/>
+  <recommendsSet rdf:resource="#WanderersTroupe"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#DeepwoodMemories"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <scalesWith rdf:resource="#EM"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Gandharva Ville</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#QUICK_SWAP_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Nahida">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Dendro"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#BLOOM"/>
+  <recommendsSet rdf:resource="#DeepwoodMemories"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <scalesWith rdf:resource="#EM"/>
+  <hasRole rdf:resource="#QUICKEN_HYPERBLOOM_BURGEON"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sumeru City</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BLOOM">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#QUICKEN_HYPERBLOOM_BURGEON">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Alhaitham">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Dendro"/>
+  <hasWeapon rdf:resource="#Sword"/>
+  <hasRegion rdf:resource="#Sumeru"/>
+  <hasRole rdf:resource="#SPREAD_DPS"/>
+  <recommendsSet rdf:resource="#GildedDreams"/>
+  <recommendsSet rdf:resource="#DeepwoodMemories"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#EM"/>
+  <scalesWith rdf:resource="#ATK"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sumeru Akademiya</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SPREAD_DPS">
+  <rdf:type rdf:resource="#Role"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Baizhu">
+  <rdf:type rdf:resource="#Character"/>
+  <hasElement rdf:resource="#Dendro"/>
+  <hasWeapon rdf:resource="#Catalyst"/>
+  <hasRegion rdf:resource="#Liyue"/>
+  <hasRole rdf:resource="#SUPPORT"/>
+  <recommendsSet rdf:resource="#DeepwoodMemories"/>
+  <recommendsSet rdf:resource="#OceanHuedClam"/>
+  <recommendsSet rdf:resource="#Instructor"/>
+  <recommendsSet rdf:resource="#NoblesseOblige"/>
+  <recommendsSet rdf:resource="#TenacityOfTheMillelith"/>
+  <recommendsSet rdf:resource="#VourukashasGlow"/>
+  <recommendsSet rdf:resource="#EmblemOfSeveredFate"/>
+  <scalesWith rdf:resource="#HP"/>
+  <scalesWith rdf:resource="#ER"/>
+  <rdf:type rdf:resource="#HPScaler"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingForsakenRampart"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSacredVault"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingUnyielding"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingSevenSenses"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingAutumnHunt"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingStoneChamber"/>
+  <recommendedDomain rdf:resource="#DomainOfBlessingNecropolis"/>
+  <hasAffiliation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bubu Pharmacy</hasAffiliation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingForsakenRampart">
   <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Forsaken Rampart</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingFlowerFeast">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Flower Feast</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingUnyielding">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Unyielding</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingStoneChamber">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Stone Chamber</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingDeepfireConstruct">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Deepfire Construct</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingVariation">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Variation</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingDesertCitadel">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Desert Citadel</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingNecropolis">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Necropolis</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingMachineNest">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Machine Nest</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingFiresOfPurification">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Fires of Purification</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingIceErosion">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Ice Erosion</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingSacredVault">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Sacred Vault</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingAutumnHunt">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Autumn Hunt</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingElegiacRime">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Elegiac Rime</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingSevenSenses">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Seven Senses</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingSpring">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Spring</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingRoaringFire">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Roaring Fire</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomainOfBlessingDanceOfSteel">
+  <rdf:type rdf:resource="#Domain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain of Blessing: Dance of Steel</rdfs:label>
 </owl:NamedIndividual>
 
 

@@ -8,7 +8,6 @@ CONTOH = [
     "Xingqiu cocok pakai artefak apa?",
     "Furina lv 80 stat HP-nya berapa?",
 ]
-MAX_CHATS = 10
 
 st.set_page_config(page_title="Genshin KBS", page_icon="🌊", layout="centered")
 
@@ -25,14 +24,10 @@ def jumlah_chat():
 def tambah_pesan(role, content, trace=None):
     with store["lock"]:
         messages.append({"role": role, "content": content, "trace": trace or []})
-        while jumlah_chat() > MAX_CHATS:
-            del messages[0]
-            while messages and messages[0]["role"] == "assistant":
-                del messages[0]
 
 with st.sidebar:
     st.header("Riwayat")
-    st.caption(f"{jumlah_chat()}/{MAX_CHATS} chat · dibagikan ke semua guest")
+    st.caption(f"{jumlah_chat()} chat · dibagikan ke semua guest")
     riwayat = [m["content"] for m in messages if m["role"] == "user"]
     if not riwayat:
         st.caption("Belum ada percakapan.")
